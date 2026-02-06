@@ -1,4 +1,4 @@
-import logo from '../assets/LogoChristmas.png'
+import logo from '../assets/smile.png'
 import search from '../assets/search.png'
 import location from '../assets/currentlocationicon.png'
 import { useState } from 'react'

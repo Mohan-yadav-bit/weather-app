@@ -17,8 +17,8 @@ const CityAndTime = ( { cityName, lat, lon, setLat, setLon}) => {
 
     const [weatherData,setWeatherData] = useState(null)
     const [forecastData,setForeCastData] = useState(null)
-    const[uvIndex, setUvIndex] = useState(null)
-
+    const [uvIndex, setUvIndex] = useState(null)
+    const [isLoading, setLoading] =useState(false) // add this line n
 
     const fetchData = async (latArg, lonArg) => {
       try{
@@ -26,23 +26,24 @@ const CityAndTime = ( { cityName, lat, lon, setLat, setLon}) => {
         let url;
 
 
-        if(encodedCity){
-          url = `https://api.openweathermap.org/data/2.5/weather?q=${encodedCity}&units=metrics&appid=$d7d6255ac3fbd300c5b277ac0665a5d3`;
+        if(cityName && cityName.trim() !== ""){
+          url = `https://api.openweathermap.org/data/2.5/weather?q=${encodedCity}&units=metric&appid=d7d6255ac3fbd300c5b277ac0665a5d3`;
         }else if (latArg && lonArg){
-          url = `https://api.openweathermap.org/data/2.5/weather?lat=${coord.lat}&lon=${coord.lon}&appid=$d7d6255ac3fbd300c5b277ac0665a5d3`;
+          url = `https://api.openweathermap.org/data/2.5/weather?lat=${latArg}&lon=${lonArg}&units=metric&appid=d7d6255ac3fbd300c5b277ac0665a5d3`;
         }else{
            toast.error("Missing city name or coordinates")
+           return; //add tis line
         }
 
         const currentWeather = await axios.get(url)
-        setWeatherData(currentWeather.Data)
+        setWeatherData(currentWeather.data)
 
         const coord = currentWeather.data?.coord;
         if(coord?.lat && coord?.lon) {
         setLat(coord.lat)
         setLon(coord.lon)
         }
-        const forecast = await axios.get(`https://api.openweathermap.org/data/2.5/forecast?lat=${coord?.lat || latArg}&lon=${coord?.lon|| lonArg}&units=metrics&appid=d7d6255ac3fbd300c5b277ac0665a5d3`)
+        const forecast = await axios.get(`https://api.openweathermap.org/data/2.5/forecast?lat=${coord?.lat || latArg}&lon=${coord?.lon|| lonArg}&units=metric&appid=d7d6255ac3fbd300c5b277ac0665a5d3`)
         setForeCastData(forecast.data)
     
          const  uv =  await  axios.get(`https://api.openweathermap.org/data/2.5/uvi?lat=${coord?.lat|| latArg}&lon=${coord?.lon|| lonArg}&appid=d7d6255ac3fbd300c5b277ac0665a5d3`)
@@ -53,7 +54,11 @@ const CityAndTime = ( { cityName, lat, lon, setLat, setLon}) => {
     }
 
     useEffect(() =>{
+      if (!cityName && !lat && !lon)return;
+
+
       if(cityName && (!lat || !lon)){
+       
         navigator.geolocation.getCurrentPosition(
           (pos)=>{
             const { latitude, longitude} = pos.coords
@@ -67,7 +72,7 @@ const CityAndTime = ( { cityName, lat, lon, setLat, setLon}) => {
           }
         )
        }else{
-        fetchData(lat, lon)
+        fetchData(lat, lon);
       }
     }, [cityName, lat, lon])
     
@@ -78,6 +83,8 @@ const CityAndTime = ( { cityName, lat, lon, setLat, setLon}) => {
     <div className='flex items-center justify-center text-white text-2xl md:text-6xl '>Loading...</div>
     )
   }
+  
+   
 
     const { main, weather, sys, wind } = weatherData
     const list = forecastData?.list ?? [] 
@@ -110,14 +117,14 @@ const CityAndTime = ( { cityName, lat, lon, setLat, setLon}) => {
                    <img src={sunrise} alt='sunrise' className='h-8 md:h-10 select-none'/>
                   <div className='text-center'>
                     <h6>Sunrise</h6>
-                    <p>{new Date (sys.sunrise  * 1000).toLocalTimeString()}AM</p> 
+                    <p>{new Date (sys.sunrise  * 1000).toLocaleTimeString()}AM</p> 
                   </div>
                 </div>
                  <div className='flex items-center gap-2'>
                    <img src={sunset} alt='sunset' className='h-8 md:h-10 select-none'/>
                   <div className='text-center'>
                     <h6>Sunset</h6>
-                    <p>{new Date (sys.sunrise * 1000). toLocalTimeString()} PM</p> 
+                    <p>{new Date (sys.sunrise * 1000). toLocaleTimeString()} PM</p> 
                   </div>
                 </div>
               </div>

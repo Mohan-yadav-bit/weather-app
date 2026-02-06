@@ -1,25 +1,25 @@
  const ForeCaste = ({forecast}) => {
 
- //const forecast = [
+ /*const forecast = [
     
- //    { temperature: "22°C", day: "Friday", date: "1 Sep", icon: "☀" },
-//  { temperature: "27°C", day: "Saturday", date: "2 Sep", icon: "🌤" },
-  //{ temperature: "19°C", day: "Sunday", date: "3 Sep", icon: "🌦" },
- // { temperature: "20°C", day: "Monday", date: "4 Sep", icon: "☁" },
- // { temperature: "19°C", day: "Tuesday", date: "5 Sep", icon: "🌧" } 
- //]
+    { temperature: "22°C", day: "Friday", date: "1 Sep", icon: "☀" },
+    { temperature: "27°C", day: "Saturday", date: "2 Sep", icon: "🌤" },
+    { temperature: "19°C", day: "Sunday", date: "3 Sep", icon: "🌦" },
+    { temperature: "20°C", day: "Monday", date: "4 Sep", icon: "☁" },
+    { temperature: "19°C", day: "Tuesday", date: "5 Sep", icon: "🌧" } 
+   ]
   
-  //const hourlyForeCast =[
-  //    { time: '12:00', icon: '🌤️', degree: '26°C', windSpeed: '3km/h', windIcon: '🍃' },
-  //  { time: '15:00', icon: '☀️', degree: '27°C', windSpeed: '3km/h', windIcon: '🍃' },
-  //  { time: '18:00', icon: '🌥️', degree: '25°C', windSpeed: '3km/h', windIcon: '🍃' },
-  //  { time: '21:00', icon: '🌙', degree: '23°C', windSpeed: '3km/h', windIcon: '🍃' },
-  //  { time: '00:00', icon: '🌙', degree: '22°C', windSpeed: '3km/h', windIcon: '🍃' },
-//];
+  const hourlyForeCast =[
+      { time: '12:00', icon: '🌤️', degree: '26°C', windSpeed: '3km/h', windIcon: '🍃' },
+   { time: '15:00', icon: '☀️', degree: '27°C', windSpeed: '3km/h', windIcon: '🍃' },
+   { time: '18:00', icon: '🌥️', degree: '25°C', windSpeed: '3km/h', windIcon: '🍃' },
+    { time: '21:00', icon: '🌙', degree: '23°C', windSpeed: '3km/h', windIcon: '🍃' },
+   { time: '00:00', icon: '🌙', degree: '22°C', windSpeed: '3km/h', windIcon: '🍃' },
+ ];*/
 
 
      const dailyForeCaste = forecast.reduce((acc, item) => {
-       const date = new Date(item.dt * 1000).toLocalDateString()
+       const date = new Date(item.dt * 1000).toLocaleDateString()
        if (!acc.find(f => f.date === date)){
         acc.push({
           temperature : `${item.main.temp}°C`,
@@ -31,7 +31,7 @@
        return acc;
      }, []).slice(0, 5)
 
-     const hourlyForeCast = forecast.slice(0,5).map(item =>({
+     const hourlyForeCast = forecast.slice(0, 5).map(item =>({
         time: new Date(item.dt * 1000).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
           icon:`https://openweathermap.org/img/wn/${item.weather[0]?.icon}@2x.png`,
           degree:`${item.main.temp}°C`,
